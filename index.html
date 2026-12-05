@@ -109,6 +109,14 @@ details.all>summary{padding:12px 14px;font-weight:700;color:var(--main);display:
 .calls{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .calls li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 10px}
 .calls small{display:block;color:var(--soft);font-size:.85em}
+.calls li.grp{display:block;padding:10px 12px}
+.calls .ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding-top:8px;margin-top:8px;border-top:1px dashed var(--line)}
+.calls .ln small{color:var(--ink);font-size:.9em}
+.calls .ln .btn{min-height:42px;padding:0 12px}
+.addr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:4px}
+.go{display:block;margin-top:2px;font-size:.82em;font-weight:700;color:var(--main)}
+.at{font-size:.82em;color:var(--soft);user-select:text;-webkit-user-select:text}
+.cp{font:700 .78em "Noto Sans KR",sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;min-height:32px;padding:0 10px;cursor:pointer}
 section[hidden]{display:none}
 .empty{color:var(--soft);padding:10px}
 footer{color:var(--soft);font-size:.82em;padding:24px 0 40px}
@@ -180,13 +188,13 @@ footer{color:var(--soft);font-size:.82em;padding:24px 0 40px}
 <script>
 {
 const P={
- club:{n:"부천시니어클럽",q:"부천시니어클럽",a:"경인옛로 37 (힐스테이트소사역 102동 상가 2층)",t:"032-668-4107"},
- sosa:{n:"소사노인복지관",q:"소사노인복지관",a:"경인옛로 73 (소사구청 3층)",t:"032-347-9535",join:"회원 가입 후 추첨"},
- jichi:{n:"대한노인회 소사구지회",q:"대한노인회 부천시소사구지회",a:"경인옛로 73 (소사구청 별관)",t:"032-351-1917"},
- jachi:{n:"범박동 주민자치센터",q:"범박동행정복지센터",a:"범안로129번길 17 (범박동 행정복지센터 2층)",t:"032-341-7004",join:"분기 시작 2주 전부터 선착순 (전화·방문). 1월 반 접수일은 전화로 물어보세요"},
- beoman:{n:"범안복지관 본관",q:"범안종합사회복지관",a:"범안로 38 (3층)",t:"032-719-8180",join:"언제든 신청, 선착순 (전화·방문·온라인)"},
- okgil:{n:"범안복지관 옥길분관",q:"범안종합사회복지관 옥길분관",a:"양지로 134 (LH1단지 104동 지하1층)",t:"032-713-8181",join:"언제든 신청, 선착순 (전화·방문·온라인)"},
- univ:{n:"소사노인대학",q:"소사어울마당",a:"경인옛로 73 (소사어울마당)",t:"032-346-0260",join:"전화 문의"}
+ club:{go:"버스 24분(56-1번) · 택시 13분 · 걸어서 31분",n:"부천시니어클럽",q:"부천시니어클럽",a:"경인옛로 37 (힐스테이트소사역 102동 상가 2층)",t:"032-668-4107"},
+ sosa:{go:"버스 22분(55-1번) · 택시 9분 · 걸어서 27분",n:"소사노인복지관",q:"소사노인복지관",a:"경인옛로 73 (소사구청 3층)",t:"032-347-9535",join:"회원 가입 후 추첨"},
+ jichi:{go:"버스 22분(55-1번) · 택시 9분 · 걸어서 27분",n:"대한노인회 소사구지회",q:"대한노인회 부천시소사구지회",a:"경인옛로 73 (소사구청 별관)",t:"032-351-1917"},
+ jachi:{go:"걸어서 7분 · 택시 3분",n:"범박동 주민자치센터",q:"범박동행정복지센터",a:"범안로129번길 17 (범박동 행정복지센터 2층)",t:"032-341-7004",join:"분기 시작 2주 전부터 선착순 (전화·방문). 1월 반 접수일은 전화로 물어보세요"},
+ beoman:{go:"걸어서 20분 · 버스 11분(55-1번)",n:"범안복지관 본관",q:"범안종합사회복지관",a:"범안로 38 (3층)",t:"032-719-8180",join:"언제든 신청, 선착순 (전화·방문·온라인)"},
+ okgil:{go:"걸어서 21분 · 택시 7분 · 버스 23분",n:"범안복지관 옥길분관",q:"범안종합사회복지관 옥길분관",a:"양지로 134 (LH1단지 104동 지하1층)",t:"032-713-8181",join:"언제든 신청, 선착순 (전화·방문·온라인)"},
+ univ:{go:"버스 22분(55-1번) · 택시 9분 · 걸어서 27분",n:"소사노인대학",q:"소사어울마당",a:"경인옛로 73 (소사어울마당)",t:"032-346-0260",join:"전화 문의"}
 };
 const B=["","부담 적음","부담 보통","몸 많이 씀"];
 const W="편한 옷, 물병";
@@ -267,7 +275,7 @@ const ic={tel:'<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 
 const canSpeak="speechSynthesis" in window;
 const item=(d,i)=>{const p=P[d.p],tel=d.tel||p.t;
  return `<details class="it"><summary><span class="nm">${d.n}</span><span class="ar">›</span><span class="mt">${d.time} · ${d.fee}</span><span class="tags">${d.pos?`<span class="tag b1">${d.pos}</span>`:""}${d.ty?`<span class="tag ty">${d.ty}</span>`:""}${d.free?'<span class="tag free">무료</span>':''}<span class="tag">${p.n}</span></span></summary>
- <div class="body"><dl class="facts">${d.what?`<dt>하는 일</dt><dd>${d.what}</dd>`:''}${d.cond?`<dt>조건</dt><dd>${d.cond}</dd>`:""}${d.cnt?`<dt>뽑는 인원</dt><dd>${d.cnt}명</dd>`:""}<dt>시간</dt><dd>${d.time}</dd><dt>${d.g=="more"||d.g=="jobs"?"활동비":"비용"}</dt><dd>${d.fee}</dd><dt>장소</dt><dd>${p.n}<br>${p.a}</dd>${d.g!="jobs"&&p.join?`<dt>신청</dt><dd>${p.join}</dd>`:''}${d.bring?`<dt>챙길 것</dt><dd>${d.bring}</dd>`:''}</dl>
+ <div class="body"><dl class="facts">${d.what?`<dt>하는 일</dt><dd>${d.what}</dd>`:''}${d.cond?`<dt>조건</dt><dd>${d.cond}</dd>`:""}${d.cnt?`<dt>뽑는 인원</dt><dd>${d.cnt}명</dd>`:""}<dt>시간</dt><dd>${d.time}</dd><dt>${d.g=="more"||d.g=="jobs"?"활동비":"비용"}</dt><dd>${d.fee}</dd><dt>장소</dt><dd>${p.n}<br>${p.a}${p.go?`<span class="go">${p.go}</span>`:""}</dd>${d.g!="jobs"&&p.join?`<dt>신청</dt><dd>${p.join}</dd>`:''}${d.bring?`<dt>챙길 것</dt><dd>${d.bring}</dd>`:''}</dl>
  ${d.good?`<p class="pc"><b>좋은 점</b> ${d.good}</p>`:""}${!d.bad?"":d.g=="jobs"?`<p class="pc bad"><b>아쉬운 점</b> ${d.bad}</p>`:`<p class="pc note"><b>참고</b> ${d.bad}</p>`}
  <div class="say"><b>전화할 때 이렇게 말해 보세요</b>${say(d)}</div>
  <div class="acts"><a class="btn call" href="${telU(tel)}">${ic.tel}전화 <span class="num">${tel}</span></a><a class="btn map" href="${mapU(p.q)}" target="_blank" rel="noopener">${ic.map}네이버 지도에서 보기</a>${canSpeak?`<button type="button" class="btn spk" data-i="${i}" aria-pressed="false">${ic.spk}소리로 듣기</button>`:''}</div></div></details>`};
@@ -301,11 +309,21 @@ const stop=()=>{try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll
 document.addEventListener("click",e=>{
  const c=e.target.closest(".chips button");if(c){const pe=c.parentElement;F[pe.dataset.for][pe.dataset.k]=c.dataset.f;render();return}
  const s=e.target.closest(".spk");if(s){const i=+s.dataset.i;if(speaking===i){stop();return}stop();const d=D[i],p=P[d.p];
-  const txt=`${d.n}. ${d.what?d.what+". ":""}시간은 ${d.time}. 비용은 ${d.fee}. 장소는 ${p.n}. ${d.good?"좋은 점, "+d.good+". ":""}${d.bad?(d.g=="jobs"?"아쉬운 점, ":"참고, ")+d.bad+".":""}`.replace(/\[확인 필요\]/g,"");
+  const txt=`${d.n}. ${d.what?d.what+". ":""}시간은 ${d.time}. 비용은 ${d.fee}. 장소는 ${p.n}. ${p.go?"집에서 "+p.go.replace(/·/g,",").replace(/\(.*?\)/g,"")+". ":""}${d.good?"좋은 점, "+d.good+". ":""}${d.bad?(d.g=="jobs"?"아쉬운 점, ":"참고, ")+d.bad+".":""}`.replace(/\[확인 필요\]/g,"");
   try{const u=new SpeechSynthesisUtterance(txt);u.lang="ko-KR";u.rate=.9;u.onend=stop;speechSynthesis.speak(u);speaking=i;s.setAttribute("aria-pressed","true")}catch(err){}}});
 
-const calls=[["부천시니어클럽","일자리 신청","032-668-4107"],["부천시니어클럽 (다른 번호)","일자리 신청","032-668-6070"],["소사노인복지관","일자리 · 배움교실","032-347-9535"],["대한노인회 소사구지회","경로당 일자리","032-351-1917"],["범박동 주민자치센터","꽃꽂이 · 캘리 · 요가","032-341-7004"],["범안복지관 본관","대표 번호","032-719-8180"],["범안복지관 무료 모임","뜨개질 · 캘리 · 동화구연","070-7575-0135"],["범안복지관 성인 강좌","꽃꽂이교실 · 그림","070-7575-0026"],["범안복지관 옥길분관","디지털 · 체조 · 대화법","070-7575-0137"],["옥길분관 커뮤니티케어센터","노래교실 · 웃음건강","032-713-8181"],["소사노인대학","노래 · 기공체조","032-346-0260"],["부천시 노인지원팀","일자리 문의","032-625-2876"],["노인일자리 상담 대표전화","전국 상담","1544-3388"],["부천시 콜센터","무엇이든","032-320-3000"]];
-document.getElementById("callList").innerHTML=calls.map(([n,s,t])=>`<li><div><b>${n}</b><small>${s}</small></div><a class="btn call" href="${telU(t)}"><span class="num">${t}</span></a></li>`).join("");
+const calls=[
+ ["부천시니어클럽","club",[["일자리 신청","032-668-4107"],["다른 번호","032-668-6070"]]],
+ ["소사구청 건물","sosa",[["소사노인복지관 (3층) · 일자리·배움교실","032-347-9535"],["대한노인회 소사구지회 (별관) · 경로당 일자리","032-351-1917"],["소사노인대학 (소사어울마당) · 노래·기공체조","032-346-0260"]],"경인옛로 73 (소사구청)"],
+ ["범박동 주민자치센터","jachi",[["꽃꽂이 · 캘리 · 요가","032-341-7004"]]],
+ ["범안복지관 본관","beoman",[["대표 번호","032-719-8180"],["무료 모임 · 뜨개질·캘리·동화구연","070-7575-0135"],["성인 강좌 · 꽃꽂이교실·그림","070-7575-0026"]]],
+ ["범안복지관 옥길분관","okgil",[["디지털 · 체조 · 대화법","070-7575-0137"],["커뮤니티케어센터 · 노래교실·웃음건강","032-713-8181"]]],
+ ["그 밖에 물어볼 곳","",[["부천시 노인지원팀 · 일자리 문의","032-625-2876"],["노인일자리 상담 대표전화","1544-3388"],["부천시 콜센터 · 무엇이든","032-320-3000"]]]];
+const full=k=>"경기도 부천시 소사구 "+P[k].a.replace(/\s*\(.*\)$/,"");
+const addrTxt=(k,a)=>{a=a||P[k].a;const f="경기도 부천시 소사구 "+a.replace(/\s*\(.*\)$/,""),m=a.match(/\((.*)\)/);return [f,m?f+" ("+m[1]+")":f]};
+document.getElementById("callList").innerHTML=calls.map(([n,k,rows,a])=>{const [f,shown]=k?addrTxt(k,a):["",""];return `<li class="grp"><div class="gh"><b>${n}</b>${k?`<span class="addr"><span class="at">${shown}</span><button type="button" class="cp" data-a="${f}">주소 복사</button></span>${P[k].go?`<span class="go">${P[k].go}</span>`:""}`:""}</div>${rows.map(([l,t])=>`<div class="ln"><small>${l}</small><a class="btn call" href="${telU(t)}"><span class="num">${t}</span></a></div>`).join("")}</li>`}).join("");
+document.getElementById("callList").addEventListener("click",async e=>{const c=e.target.closest(".cp");if(!c)return;const done=()=>{c.textContent="복사됨";setTimeout(()=>c.textContent="주소 복사",1800)};
+ try{await navigator.clipboard.writeText(c.dataset.a);done()}catch(err){const r=document.createRange();r.selectNodeContents(c.previousElementSibling);const sl=getSelection();sl.removeAllRanges();sl.addRange(r);c.textContent="꾹 눌러 복사"}});
 
 const sz=document.getElementById("size");
 const setBig=v=>{document.body.classList.toggle("big",v);sz.textContent=v?"글씨 작게":"글씨 크게";try{localStorage.setItem("momBig",v?"1":"")}catch(e){}};
