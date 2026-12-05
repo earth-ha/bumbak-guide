@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
 <title>범박동 배움·일자리 안내</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
@@ -13,9 +14,9 @@
    COLOUR 흰 바탕, 홍시색 주색, 하늘색 보조, 먹색 글씨
    TYPE Jua 제목 + Noto Sans KR 본문 16px
    LAYOUT 신청 기간 한 줄, 메뉴 4칸, 접힌 목록 */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16131d);--ink:light-dark(#1f1b2e,#f4f0fa);--soft:light-dark(#625d72,#b9b2c8);--main:light-dark(#e8552f,#ff7a55);--sky:light-dark(#e6f0ff,#1e2a40);--line:light-dark(#e6e2ee,#2e2a3a);--card:light-dark(#ffffff,#1e1a27);--ok:light-dark(#1f7a4a,#6fd49c);--okBg:light-dark(#eaf7ef,#183225);--mid:light-dark(#8a5a00,#ffcf70);--midBg:light-dark(#fff3d6,#3a2f12);--hard:light-dark(#b0421f,#ff9a7a);--hardBg:light-dark(#ffece6,#3a1f18)}
+:root{color-scheme:light;--bg:light-dark(#ffffff,#16131d);--ink:light-dark(#1f1b2e,#f4f0fa);--soft:light-dark(#625d72,#b9b2c8);--main:light-dark(#e8552f,#ff7a55);--sky:light-dark(#e6f0ff,#1e2a40);--line:light-dark(#e6e2ee,#2e2a3a);--card:light-dark(#ffffff,#1e1a27);--ok:light-dark(#1f7a4a,#6fd49c);--okBg:light-dark(#eaf7ef,#183225);--mid:light-dark(#8a5a00,#ffcf70);--midBg:light-dark(#fff3d6,#3a2f12);--hard:light-dark(#b0421f,#ff9a7a);--hardBg:light-dark(#ffece6,#3a1f18)}
 :root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
@@ -39,6 +40,10 @@ h1 small{display:block;font:400 14px "Noto Sans KR",sans-serif;opacity:.95}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 h2{font:400 22px/1.2 Jua,sans-serif;margin:16px 0 4px}
 h3.g{font:400 19px/1.2 Jua,sans-serif;margin:14px 0 6px}
+#s-jobs>h3.g,#s-jobs .lowmore>h3.g{margin:26px 0 8px;padding:8px 12px;background:var(--sky);border-radius:10px}
+#s-jobs>h3.g+.sub{margin:-2px 0 10px 4px}
+#s-jobs .allin h3.g{margin:16px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+details.all{margin-top:14px}
 .sub{color:var(--soft);margin:0 0 10px;font-size:.9em}
 .fbox{background:var(--sky);border-radius:14px;padding:8px 10px;margin:0 0 10px}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin:0}
@@ -58,6 +63,7 @@ summary::-webkit-details-marker{display:none}
 details[open]>summary .ar{transform:rotate(90deg)}
 .tags{display:flex;flex-wrap:wrap;gap:4px;grid-column:1}
 .tag{font-size:.8em;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--sky);white-space:nowrap}
+.tag.ty{background:transparent;border:1px solid var(--line);color:var(--soft)}
 .tag.free{background:var(--okBg);color:var(--ok)}
 .b1{background:var(--okBg);color:var(--ok)}
 .b2{background:var(--midBg);color:var(--mid)}
@@ -86,10 +92,14 @@ details[open]>summary .ar{transform:rotate(90deg)}
 .box ol{margin:0;padding-left:1.3em}
 .box li{margin-bottom:3px}
 .box p{margin:6px 0 0}
+.kinds{display:grid;gap:6px}
+.kinds div{background:var(--card);border-radius:10px;padding:8px 10px;display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:0 8px}
+.kinds b{grid-row:1/4}
+.kinds span{font-size:.92em}
 details.all{margin-top:16px;border:2px solid var(--main);border-radius:14px;background:var(--card)}
 details.all>summary{padding:12px 14px;font-weight:700;color:var(--main);display:flex;justify-content:space-between;gap:10px}
 .allin{padding:0 12px 12px}
-.lowmore{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:4px 12px 6px;margin-top:8px}
+.lowmore{margin-top:4px}
 .lowmore h3.g{margin:10px 0 2px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:9px 0;border-top:1px solid var(--line)}
 .row .nm{font-size:1em}
@@ -130,13 +140,21 @@ footer{color:var(--soft);font-size:.82em;padding:24px 0 40px}
     <li>챙길 것: <b>신분증</b>, <b>주민등록등본 1부</b>(3개월 안에 뗀 것)</li>
     <li>신청서는 기관에서 받아 직접 서명해요. 면접은 기관에 가서 봐요</li>
    </ol>
-   <p><b>월 29만 원</b> · 한 달 30시간 · 하루 3시간 이내 · 10~12개월</p>
+   </div>
+  <div class="box"><h3>일자리는 세 가지예요</h3>
+   <div class="kinds">
+    <div><b>공익활동</b><span>한 달 30시간 · 하루 3시간 이내</span><span>월 29만 원</span><span>65세 이상, 기초연금 받는 분</span></div>
+    <div><b>역량활용</b><span>한 달 60시간 정도</span><span>활동비는 신청할 때 물어보세요</span><span>65세 이상 (일부 60세 이상)</span></div>
+    <div><b>공동체사업단</b><span>시간·급여는 곳마다 달라요</span><span>함께 가게·작업장 운영</span><span>60세 이상</span></div>
+   </div>
   </div>
-  <h3 class="g">몸 부담이 비교적 적은 일 <span class="sub" id="lowN"></span></h3>
+  <h3 class="g">한 달 30시간 일 <small class="sub">공익활동</small> <span class="sub" id="shortN"></span></h3>
+  <p class="sub">하루 3시간 이내 · 월 29만 원 · 65세 이상 기초연금 받는 분</p>
   <div class="list" id="c-jobs"></div>
-  <div class="lowmore"><h3 class="g">이런 일도 있어요</h3><div id="lowJobs"></div></div>
-  <details class="all"><summary>몸을 더 쓰는 일도 보기 <span id="allN"></span></summary><div class="allin" id="allJobs"></div></details>
-  <p class="sub" style="margin-top:12px"><b>공익</b>: 65세 이상 기초연금 · 월 29만 원 · <b>역량</b>: 65세 이상 · 월 60시간 · 급여는 기관 확인 · <b>공동체</b>: 60세 이상 · 급여는 사업단마다 다름. 원미·오정 쪽 기관은 멀어서 뺐어요.</p>
+  <div class="lowmore"><h3 class="g">서서 하거나 다니는 일</h3><div class="list" id="lowJobs"></div></div>
+  <details class="all"><summary>물건을 나르거나 힘을 쓰는 일 <span id="allN"></span></summary><div class="allin" id="allJobs"></div></details>
+  <details class="all"><summary>시간이 더 긴 일 (한 달 60시간 등) <span id="longN"></span></summary><div class="allin" id="longJobs"></div></details>
+  <p class="sub" style="margin-top:12px">원미·오정 쪽은 멀어서 뺐어요. 몇 시간 하는지, 얼마나 힘든지는 신청할 때 꼭 물어보세요.</p>
  </section>
 
  <section id="s-learn">
@@ -157,7 +175,7 @@ footer{color:var(--soft);font-size:.82em;padding:24px 0 40px}
   <ul class="calls" id="callList"></ul>
  </section>
 
- <footer>자료: 부천시청 2027년 노인일자리 모집 공고·사업단별 사업계획(2026.11.30), 범박동 주민자치센터, 범안종합사회복지관, 부천시 노인복지기관 포털. 시간과 비용은 바뀔 수 있으니 가기 전에 전화로 확인하세요.</footer>
+ <footer>부천시청 공고와 복지관 안내를 보고 정리했어요. 시간과 비용은 바뀔 수 있으니 가기 전에 전화로 물어보세요.</footer>
 </main>
 <script>
 {
@@ -165,7 +183,7 @@ const P={
  club:{n:"부천시니어클럽",q:"부천시니어클럽",a:"경인옛로 37 (힐스테이트소사역 102동 상가 2층)",t:"032-668-4107"},
  sosa:{n:"소사노인복지관",q:"소사노인복지관",a:"경인옛로 73 (소사구청 3층)",t:"032-347-9535",join:"회원 가입 후 추첨"},
  jichi:{n:"대한노인회 소사구지회",q:"대한노인회 부천시소사구지회",a:"경인옛로 73 (소사구청 별관)",t:"032-351-1917"},
- jachi:{n:"범박동 주민자치센터",q:"범박동행정복지센터",a:"범안로129번길 17 (범박동 행정복지센터 2층)",t:"032-341-7004",join:"분기 시작 2주 전부터 선착순 (전화·방문). 1월 반은 12월 중순쯤 [확인 필요]"},
+ jachi:{n:"범박동 주민자치센터",q:"범박동행정복지센터",a:"범안로129번길 17 (범박동 행정복지센터 2층)",t:"032-341-7004",join:"분기 시작 2주 전부터 선착순 (전화·방문). 1월 반 접수일은 전화로 물어보세요"},
  beoman:{n:"범안복지관 본관",q:"범안종합사회복지관",a:"범안로 38 (3층)",t:"032-719-8180",join:"언제든 신청, 선착순 (전화·방문·온라인)"},
  okgil:{n:"범안복지관 옥길분관",q:"범안종합사회복지관 옥길분관",a:"양지로 134 (LH1단지 104동 지하1층)",t:"032-713-8181",join:"언제든 신청, 선착순 (전화·방문·온라인)"},
  univ:{n:"소사노인대학",q:"소사어울마당",a:"경인옛로 73 (소사어울마당)",t:"032-346-0260",join:"전화 문의"}
@@ -173,86 +191,84 @@ const P={
 const B=["","부담 적음","부담 보통","몸 많이 씀"];
 const W="편한 옷, 물병";
 const D=[
- {g:"jobs",n:"치매예방 서포터즈",p:"club",time:"기관과 정함",fee:"월 29만 원",b:1,what:"경로당 어르신 손마사지, 보드게임 진행",good:"앉아서 해요. 사람을 만나요",bad:"16명만 뽑아요"},
- {g:"jobs",n:"장난감 세척·관리 (클린토이)",p:"club",time:"기관과 정함",fee:"월 29만 원",b:1,what:"어린이집 장난감 소독·관리",good:"조용하고 혼자 하기 편해요",bad:"반복 작업, 세제를 써요"},
- {g:"jobs",n:"실버정보 알림이",p:"club",time:"기관과 정함",fee:"월 29만 원",b:1,what:"노인복지 안내, 한글·휴대폰 알려 주기",good:"앉아서 이야기 나누는 일",bad:"18명만 뽑아요"},
- {g:"jobs",n:"일자리 활동 모니터링",p:"club",time:"기관과 정함",fee:"월 29만 원",b:1,what:"참여자 출석 관리, 활동 점검, 일자리 안내",good:"사무 일에 가까워요",bad:"24명만 뽑아요"},
- {g:"jobs",n:"도서관 관리 도우미",p:"club",time:"기관과 정함",fee:"월 29만 원",b:2,what:"도서관 책 정리·분류",good:"조용하고 책을 가까이해요",bad:"책 나르기, 서서 꽂는 일이 있어요"},
- {g:"jobs",n:"보육 도우미 (쓰담쓰담)",p:"club",time:"기관과 정함",fee:"월 29만 원",b:2,what:"어린이집에 도우미로 나가요",good:"손주 돌본 경험을 살려요. 108명 뽑아요",bad:"아이 눈높이로 앉았다 일어나요"},
+ {g:"jobs",ty:"공익활동",pos:"앉아서",n:"치매예방 서포터즈",p:"club",time:"하루 3시간 이내 · 한 달 30시간",fee:"월 29만 원",b:1,what:"경로당 어르신 손마사지, 보드게임 진행",good:"앉아서 해요. 사람을 만나요",bad:"16명만 뽑아요"},
+ {g:"jobs",ty:"공익활동",pos:"앉거나 서서",n:"장난감 세척·관리 (클린토이)",p:"club",time:"하루 3시간 이내 · 한 달 30시간",fee:"월 29만 원",b:1,what:"어린이집 장난감 소독·관리",good:"조용하고 혼자 하기 편해요",bad:"반복 작업, 세제를 써요"},
+ {g:"jobs",ty:"공익활동",pos:"앉아서",n:"실버정보 알림이",p:"club",time:"하루 3시간 이내 · 한 달 30시간",fee:"월 29만 원",b:1,what:"노인복지 안내, 한글·휴대폰 알려 주기",good:"앉아서 이야기 나누는 일",bad:"18명만 뽑아요"},
+ {g:"jobs",ty:"공익활동",pos:"다니며 점검",n:"일자리 활동 모니터링",p:"club",time:"하루 3시간 이내 · 한 달 30시간",fee:"월 29만 원",b:1,what:"참여자 출석 관리, 활동 점검, 일자리 안내",good:"사무 일에 가까워요",bad:"24명만 뽑아요"},
  {g:"learn",n:"캘리그라피 모임",p:"beoman",time:"화 10~12시 / 금 10~11시 반",fee:"무료",free:1,b:1,good:"무료, 같은 취미 이웃",bad:"주민끼리 함께하는 모임이에요",tel:"070-7575-0135"},
- {g:"learn",n:"뜨개질 모임",p:"beoman",time:"수 10~12시",fee:"무료",free:1,b:1,good:"무료, 손주 선물을 떠요",bad:"실은 직접 준비해요 [확인 필요]",tel:"070-7575-0135",bring:"뜨개실, 바늘"},
+ {g:"learn",n:"뜨개질 모임",p:"beoman",time:"수 10~12시",fee:"무료",free:1,b:1,good:"무료, 손주 선물을 떠요",bad:"준비물은 전화로 물어보세요",tel:"070-7575-0135",bring:"뜨개실, 바늘"},
  {g:"learn",n:"동화구연 모임",p:"beoman",time:"수 오후 2시 20분~4시",fee:"무료",free:1,b:1,good:"손주에게 책 읽어 주기 좋아요",bad:"15명 정원",tel:"070-7575-0135"},
  {g:"learn",n:"디지털 생활 배우기",p:"okgil",time:"금 10~12시",fee:"무료",free:1,b:1,good:"스마트폰, 키오스크 쓰는 법",bad:"옥길분관에서 해요",tel:"070-7575-0137",bring:"휴대폰, 필기구"},
- {g:"learn",n:"꽃꽂이",p:"jachi",time:"수 10~12시",fee:"27,000원 (65세 이상 할인)",b:1,good:"동네에서 가까워요",bad:"꽃값은 따로일 수 있어요 [확인 필요]",disc:1},
+ {g:"learn",n:"꽃꽂이",p:"jachi",time:"수 10~12시",fee:"27,000원 (65세 이상 할인)",b:1,good:"동네에서 가까워요",bad:"꽃값을 따로 내는지 물어보세요",disc:1},
  {g:"learn",n:"캘리그라피 강좌",p:"jachi",time:"화 10~12시",fee:"27,000원 (65세 이상 할인)",b:1,good:"강사에게 차근차근 배워요",bad:"선착순 20명이에요",disc:1},
- {g:"learn",n:"통기타",p:"jachi",time:"금 10~12시",fee:"27,000원 (65세 이상 할인)",b:1,good:"새로운 도전",bad:"기타는 직접 준비 [확인 필요]",disc:1},
+ {g:"learn",n:"통기타",p:"jachi",time:"금 10~12시",fee:"27,000원 (65세 이상 할인)",b:1,good:"새로운 도전",bad:"기타가 있어야 하는지 물어보세요",disc:1},
  {g:"learn",n:"성인 꽃꽂이교실",p:"beoman",time:"목 오후 2시~3시 반",fee:"40,000원 (8번)",b:1,good:"오후반이라 여유 있어요",bad:"재료비는 따로 내요",tel:"070-7575-0026"},
  {g:"learn",n:"어반스케치 (그림)",p:"beoman",time:"월·수 오후 1시~2시 반 (둘 중 하나)",fee:"90,000원 (3개월)",b:1,good:"그림을 처음부터 배워요",bad:"3개월 단위로 신청해요",tel:"070-7575-0026"},
- {g:"learn",n:"배움교실 (종이접기·서예·하모니카 등)",p:"sosa",time:"요일·시간 [확인 필요]",fee:"1과목 40,000원 (20주)",b:1,good:"과목이 많아요. 4과목까지",bad:"신청이 많으면 추첨해요"},
- {g:"learn",n:"스마트폰 왕초보",p:"sosa",time:"오전·오후반 [확인 필요]",fee:"60,000원 (10주)",b:1,good:"기초부터 천천히",bad:"추첨으로 뽑아요",bring:"휴대폰"},
+ {g:"learn",n:"배움교실 (종이접기·서예·하모니카 등)",p:"sosa",time:"요일·시간은 전화로",fee:"1과목 40,000원 (20주)",b:1,good:"과목이 많아요. 4과목까지",bad:"신청이 많으면 추첨해요"},
+ {g:"learn",n:"스마트폰 왕초보",p:"sosa",time:"오전반·오후반",fee:"60,000원 (10주)",b:1,good:"기초부터 천천히",bad:"추첨으로 뽑아요",bring:"휴대폰"},
  {g:"move",n:"노래교실",p:"okgil",time:"수 오후 1~2시",fee:"무료",free:1,b:1,good:"65~74세 어르신 모임, 즐거워요",bad:"옥길분관에서 해요"},
  {g:"move",n:"웃음건강",p:"okgil",time:"화 11~12시",fee:"무료",free:1,b:1,good:"웃으며 몸 풀기",bad:"65~74세 대상"},
  {g:"move",n:"실버체조",p:"okgil",time:"목 9시 반~10시 반",fee:"무료",free:1,b:2,good:"맨손 체조, 가벼워요",bad:"아침 시간이에요",bring:W},
  {g:"move",n:"시니어 체조",p:"okgil",time:"화 10시 40분 / 금 10시·11시 (50분)",fee:"무료",free:1,b:2,good:"60~74세, 반이 여러 개",bad:"반마다 20명",tel:"070-7575-0137",bring:W},
  {g:"move",n:"어르신 체조교실",p:"beoman",time:"월 오후 3시 20분 / 목 10시·11시 (40분)",fee:"무료",free:1,b:2,good:"짧고 가볍게",bad:"반마다 20명",tel:"070-7575-4492",bring:W},
- {g:"move",n:"힐링요가",p:"jachi",time:"화·목 9시 반 / 수·금 9시 반·10시 반",fee:"32,000원 (65세 이상 할인)",b:2,good:"동네에서 가깝고 반이 많아요",bad:"무릎 꿇는 동작은 쉬어 가도 돼요",disc:1,bring:"편한 옷, 요가매트 [확인 필요]"},
+ {g:"move",n:"힐링요가",p:"jachi",time:"화·목 9시 반 / 수·금 9시 반·10시 반",fee:"32,000원 (65세 이상 할인)",b:2,good:"동네에서 가깝고 반이 많아요",bad:"무릎 꿇는 동작은 쉬어 가도 돼요",disc:1,bring:"편한 옷, 요가매트"},
  {g:"move",n:"노래 강좌",p:"jachi",time:"금 오후 3~5시",fee:"27,000원 (65세 이상 할인)",b:1,good:"50명, 여럿이 함께",bad:"2시간 수업",disc:1},
  {g:"move",n:"공감소통 대화법",p:"okgil",time:"수 10~11시",fee:"무료",free:1,b:1,good:"이야기 나누며 친구 사귀기",bad:"15명 정원",tel:"070-7575-0137"},
- {g:"move",n:"노인대학 (노래·기공체조)",p:"univ",time:"요일·비용 [확인 필요]",fee:"[확인 필요]",b:2,good:"60세 이상 또래 모임",bad:"자세한 일정은 전화로"}
+ {g:"move",n:"노인대학 (노래·기공체조)",p:"univ",time:"요일은 전화로",fee:"전화로 물어보세요",b:2,good:"60세 이상 또래 모임",bad:"자세한 일정은 전화로"}
 ];
 /* 부천시 2027 사업단별 사업계획 중 소사구 기관. [유형, 이름, 하는 일, 인원, 기관, 부담] */
 const ALL=[
- ["공익","일자리 활동 모니터링","참여자 출석 관리, 활동 점검",24,"club",1],
- ["공익","치매예방 서포터즈","경로당 손마사지, 보드게임",16,"club",1],
- ["공익","실버정보 알림이","노인복지 안내, 한글·휴대폰 교육",18,"club",1],
- ["공익","장난감 세척·관리","어린이집 장난감 소독",28,"club",1],
- ["역량","금융안심 도우미","은행 이용 안내, 보이스피싱 예방 홍보",44,"club",1],
- ["역량","자살예방 상담 (슈퍼히어러)","고민 상담, 생명존중 캠페인",13,"club",1],
- ["역량","노후준비 컨설턴트","취업 상담, 정보 제공",8,"club",1],
- ["역량","시니어일자리 서포터즈","노인일자리 담당자 업무 지원",13,"club",1],
- ["역량","아동 국악놀이 (아띠선생님)","아이들 국악놀이 지도",12,"club",1],
- ["역량","스마트경로당 관리사","스마트경로당 업무 보조",55,"sosa",1],
- ["역량","동화구연·종이접기 (드림티쳐)","어린이집에 가서 동화구연",10,"sosa",1],
- ["역량","한글 선생님","한글 가르치기",3,"sosa",1],
- ["역량","스마트폰 동년배 지도","키오스크·스마트폰 안내",6,"sosa",1],
- ["공동체","은빛다솜일터","전자제품·배관 부품 조립",25,"club",1],
- ["공동체","은빛사랑일터","쇼핑백 접기, 전자제품 조립",28,"club",1],
- ["공익","도서관 관리 도우미","도서 정리·분류",30,"club",2],
- ["공익","보육 도우미 (쓰담쓰담)","어린이집 도우미",108,"club",2],
- ["공익","문화해설 (해피도슨트)","박물관 전시 해설·안내",57,"club",2],
- ["공익","숲생태 활동 (푸르메)","아이들 숲생태 교육",40,"club",2],
- ["공익","지하철 안전 도우미","지하철 안내",48,"club",2],
- ["공익","학교 주차장 관리","주차장 점검·관리",48,"club",2],
- ["공익","주차장 관리 (주차드림)","전기차 충전소·공영주차장 관리",36,"sosa",2],
- ["공익","복지시설 도우미 (함께드림)","시설 안내, 경로당 배식 돕기 등",42,"sosa",2],
- ["공익","스쿨존 안전 지킴이","등하굣길 교통 지원 (서 있음)",762,"club",2],
- ["역량","지역아동센터 도우미","지역아동센터 파견",47,"club",2],
- ["역량","주거복지 돌봄 지킴이","임대단지 주거환경 조사",18,"club",2],
- ["역량","시니어 안심순찰단","치안센터 민원, 순찰",14,"club",2],
- ["공동체","카페어울 (1~4호점)","커피 만들기·판매",36,"club",2],
- ["공동체","시니어편의점 (1·2호점)","편의점 운영",22,"club",2],
- ["공동체","유니원기획","유니폼·판촉물 만들기·판매",11,"club",2],
- ["공익","학교 급식 도우미","초등학교 급식 (시니어클럽 278명, 소사노인복지관 156명)",434,"club",3],
- ["공익","경로당 식사 도우미","경로당 식사 돕기",311,"jichi",3],
- ["공익","도시락·밑반찬 배달","어르신 댁 배달 (시니어클럽 95명, 소사노인복지관 40명)",135,"club",3],
- ["공익","거리 환경 개선 (VIVA 6070)","불법 부착물 제거, 거리 정비",118,"club",3],
- ["공익","공원 지킴이","공원·체육시설 관리",66,"club",3],
- ["공익","장애아동 활동 지원","수영·재활 활동 보조",42,"club",3],
- ["공익","푸드뱅크 지원","식품 포장, 물품 전달",22,"club",3],
- ["공동체","실버정원사","학교 화단·텃밭 관리",115,"club",3],
- ["공동체","재활용 자원 (늘푸른·늘행복)","재활용품 분류·판매",57,"club",3],
- ["공동체","밥이고슬고슬","급식·도시락 만들기",16,"club",3]
+ ["공익","일자리 활동 모니터링","참여자 출석 관리, 활동 점검",24,"club",1,"다니며 점검"],
+ ["공익","치매예방 서포터즈","경로당 손마사지, 보드게임",16,"club",1,"앉아서"],
+ ["공익","실버정보 알림이","노인복지 안내, 한글·휴대폰 교육",18,"club",1,"앉아서"],
+ ["공익","장난감 세척·관리","어린이집 장난감 소독",28,"club",1,"앉거나 서서"],
+ ["역량","금융안심 도우미","은행 이용 안내, 보이스피싱 예방 홍보",44,"club",1,"앉아서 안내"],
+ ["역량","자살예방 상담 (슈퍼히어러)","고민 상담, 생명존중 캠페인",13,"club",1,"앉아서 상담"],
+ ["역량","노후준비 컨설턴트","취업 상담, 정보 제공",8,"club",1,"앉아서 상담"],
+ ["역량","시니어일자리 서포터즈","노인일자리 담당자 업무 지원",13,"club",1,"사무 보조"],
+ ["역량","아동 국악놀이 (아띠선생님)","아이들 국악놀이 지도",12,"club",1,"아이들과 활동"],
+ ["역량","스마트경로당 관리사","스마트경로당 업무 보조",55,"sosa",1,"경로당에서"],
+ ["역량","동화구연·종이접기 (드림티쳐)","어린이집에 가서 동화구연",10,"sosa",1,"아이들 앞에서"],
+ ["역량","한글 선생님","한글 가르치기",3,"sosa",1,"앉아서"],
+ ["역량","스마트폰 동년배 지도","키오스크·스마트폰 안내",6,"sosa",1,"앉아서"],
+ ["공동체","은빛다솜일터","전자제품·배관 부품 조립",25,"club",1,"앉아서 조립"],
+ ["공동체","은빛사랑일터","쇼핑백 접기, 전자제품 조립",28,"club",1,"앉아서 조립"],
+ ["공익","도서관 관리 도우미","도서 정리·분류",30,"club",2,"서서, 책 나름"],
+ ["공익","보육 도우미 (쓰담쓰담)","어린이집 도우미",108,"club",2,"아이 돌봄"],
+ ["공익","문화해설 (해피도슨트)","박물관 전시 해설·안내",57,"club",2,"서서 해설"],
+ ["공익","숲생태 활동 (푸르메)","아이들 숲생태 교육",40,"club",2,"야외에서 걷기"],
+ ["공익","지하철 안전 도우미","지하철 안내",48,"club",2,"역에서 서서"],
+ ["공익","학교 주차장 관리","주차장 점검·관리",48,"club",2,"야외에서 다니며"],
+ ["공익","주차장 관리 (주차드림)","전기차 충전소·공영주차장 관리",36,"sosa",2,"야외에서 다니며"],
+ ["공익","복지시설 도우미 (함께드림)","시설 안내, 경로당 배식 돕기 등",42,"sosa",2,"안내, 배식 돕기"],
+ ["공익","스쿨존 안전 지킴이","등하굣길 교통 지원 (서 있음)",762,"club",2,"길에 서서"],
+ ["역량","지역아동센터 도우미","지역아동센터 파견",47,"club",2,"아이 돌봄"],
+ ["역량","주거복지 돌봄 지킴이","임대단지 주거환경 조사",18,"club",2,"집집이 방문"],
+ ["역량","시니어 안심순찰단","치안센터 민원, 순찰",14,"club",2,"걸으며 순찰"],
+ ["공동체","카페어울 (1~4호점)","커피 만들기·판매",36,"club",2,"서서 일함"],
+ ["공동체","시니어편의점 (1·2호점)","편의점 운영",22,"club",2,"서서 일함"],
+ ["공동체","유니원기획","유니폼·판촉물 만들기·판매",11,"club",2,"제작 작업"],
+ ["공익","학교 급식 도우미","초등학교 급식 (시니어클럽 278명, 소사노인복지관 156명)",434,"club",3,"서서, 무거운 것 듦"],
+ ["공익","경로당 식사 도우미","경로당 식사 돕기",311,"jichi",3,"서서 배식"],
+ ["공익","도시락·밑반찬 배달","어르신 댁 배달 (시니어클럽 95명, 소사노인복지관 40명)",135,"club",3,"걸으며 나름"],
+ ["공익","거리 환경 개선 (VIVA 6070)","불법 부착물 제거, 거리 정비",118,"club",3,"야외에서 걷기"],
+ ["공익","공원 지킴이","공원·체육시설 관리",66,"club",3,"야외 작업"],
+ ["공익","장애아동 활동 지원","수영·재활 활동 보조",42,"club",3,"몸으로 돕기"],
+ ["공익","푸드뱅크 지원","식품 포장, 물품 전달",22,"club",3,"물건 나름"],
+ ["공동체","실버정원사","학교 화단·텃밭 관리",115,"club",3,"야외 작업"],
+ ["공동체","재활용 자원 (늘푸른·늘행복)","재활용품 분류·판매",57,"club",3,"물건 나름"],
+ ["공동체","밥이고슬고슬","급식·도시락 만들기",16,"club",3,"서서 조리"]
 ];
 const mapU=q=>"https://map.naver.com/p/search/"+q.replace(/ /g,"%20");
 const telU=t=>"tel:"+t.replace(/-/g,"");
-const say=d=>{if(d.g=="jobs")return `2027년 노인일자리 '${d.n}' 신청하고 싶어요. 언제 가면 되고, 무엇을 챙겨 가면 되나요?`;
+const say=d=>{if(d.g=="jobs"||d.g=="more")return `2027년 노인일자리 ${d.ty?d.ty+' ':''}'${d.n}' 신청하고 싶어요. 언제 가면 되고, 무엇을 챙겨 가면 되나요?`;
  return `'${d.n}' 신청하고 싶어요. 다음 반은 언제 시작하나요?`+(d.disc?" 65세 이상 할인이 되나요?":"")};
 const ic={tel:'<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>',map:'<svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',spk:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6"/></svg>'};
 const canSpeak="speechSynthesis" in window;
 const item=(d,i)=>{const p=P[d.p],tel=d.tel||p.t;
- return `<details class="it"><summary><span class="nm">${d.n}</span><span class="ar">›</span><span class="mt">${d.time} · ${d.fee}</span><span class="tags"><span class="tag b${d.b}">${B[d.b]}</span>${d.free?'<span class="tag free">무료</span>':''}<span class="tag">${p.n}</span></span></summary>
- <div class="body"><dl class="facts">${d.what?`<dt>하는 일</dt><dd>${d.what}</dd>`:''}<dt>시간</dt><dd>${d.time}</dd><dt>비용</dt><dd>${d.fee}</dd><dt>장소</dt><dd>${p.n}<br>${p.a}</dd>${d.g!="jobs"&&p.join?`<dt>신청</dt><dd>${p.join}</dd>`:''}${d.bring?`<dt>챙길 것</dt><dd>${d.bring}</dd>`:''}</dl>
- <p class="pc"><b>좋은 점</b> ${d.good}</p>${d.g=="jobs"?`<p class="pc bad"><b>아쉬운 점</b> ${d.bad}</p>`:`<p class="pc note"><b>참고</b> ${d.bad}</p>`}
+ return `<details class="it"><summary><span class="nm">${d.n}</span><span class="ar">›</span><span class="mt">${d.time} · ${d.fee}</span><span class="tags">${d.pos?`<span class="tag b1">${d.pos}</span>`:""}${d.ty?`<span class="tag ty">${d.ty}</span>`:""}${d.free?'<span class="tag free">무료</span>':''}<span class="tag">${p.n}</span></span></summary>
+ <div class="body"><dl class="facts">${d.what?`<dt>하는 일</dt><dd>${d.what}</dd>`:''}${d.cond?`<dt>조건</dt><dd>${d.cond}</dd>`:""}${d.cnt?`<dt>뽑는 인원</dt><dd>${d.cnt}명</dd>`:""}<dt>시간</dt><dd>${d.time}</dd><dt>${d.g=="more"||d.g=="jobs"?"활동비":"비용"}</dt><dd>${d.fee}</dd><dt>장소</dt><dd>${p.n}<br>${p.a}</dd>${d.g!="jobs"&&p.join?`<dt>신청</dt><dd>${p.join}</dd>`:''}${d.bring?`<dt>챙길 것</dt><dd>${d.bring}</dd>`:''}</dl>
+ ${d.good?`<p class="pc"><b>좋은 점</b> ${d.good}</p>`:""}${!d.bad?"":d.g=="jobs"?`<p class="pc bad"><b>아쉬운 점</b> ${d.bad}</p>`:`<p class="pc note"><b>참고</b> ${d.bad}</p>`}
  <div class="say"><b>전화할 때 이렇게 말해 보세요</b>${say(d)}</div>
  <div class="acts"><a class="btn call" href="${telU(tel)}">${ic.tel}전화 <span class="num">${tel}</span></a><a class="btn map" href="${mapU(p.q)}" target="_blank" rel="noopener">${ic.map}네이버 지도에서 보기</a>${canSpeak?`<button type="button" class="btn spk" data-i="${i}" aria-pressed="false">${ic.spk}소리로 듣기</button>`:''}</div></div></details>`};
 
@@ -266,20 +282,26 @@ const render=()=>{
   for(const k of ["d","c"])document.querySelector(`.chips[data-for=${g}][data-k=${k}]`).innerHTML=`<span class="lb">${CH[k][0]}</span>`+CH[k][1].map(([v,t])=>`<button type="button" data-f="${v}" aria-pressed="${F[g][k]==v}">${t}</button>`).join("")}};
 
 const SHOWN=["일자리 활동 모니터링","치매예방 서포터즈","실버정보 알림이","장난감 세척·관리"];
-const row=([ty,n,w,c,p])=>`<div class="row"><span class="nm">${n}</span><span class="n">${ty} · ${c}명</span><span class="mt">${w}</span><a href="${telU(P[p].t)}">${P[p].n} ${P[p].t}</a></div>`;
-const low=ALL.filter(r=>r[5]==1&&!SHOWN.includes(r[1]));
-document.getElementById("lowJobs").innerHTML=low.map(row).join("");
-document.getElementById("lowN").textContent=`${D.filter(d=>d.g=="jobs").length+low.length}개`;
-const more=ALL.filter(r=>r[5]>1);
-document.getElementById("allN").textContent=more.length+"개";
-document.getElementById("allJobs").innerHTML=[2,3].map(b=>`<h3 class="g"><span class="tag b${b}" style="font-size:.95em">${B[b]}</span></h3>`+more.filter(r=>r[5]==b).map(row).join("")).join("");
+const TI={"공익":["65세 이상, 기초연금 받는 분","하루 3시간 이내 · 한 달 30시간","월 29만 원"],"역량":["65세 이상 (일부 60세 이상)","한 달 60시간 정도","신청할 때 물어보세요"],"공동체":["60세 이상","곳마다 달라요","곳마다 달라요"]};
+ALL.forEach(([ty,n,w,c,p,b,ps])=>{if(b==1&&SHOWN.includes(n))return;D.push({g:"more",b,n,what:w,p,pos:ps,cnt:c,cond:TI[ty][0],time:TI[ty][1],fee:TI[ty][2],ty:{"공익":"공익활동","역량":"역량활용","공동체":"공동체사업단"}[ty]})});
+const MI=D.map((d,i)=>[d,i]).filter(([d])=>d.g=="more");
+const L=a=>a.map(([d,i])=>item(d,i)).join("");
+const pub=MI.filter(([d])=>d.ty=="공익활동");
+const mid=pub.filter(([d])=>d.b==2),hard=pub.filter(([d])=>d.b==3);
+document.getElementById("lowJobs").innerHTML=L(mid);
+document.getElementById("allJobs").innerHTML=`<div class="list" style="margin-top:8px">${L(hard)}</div>`;
+document.getElementById("allN").textContent=hard.length+"개";
+document.getElementById("shortN").textContent=`${D.filter(d=>d.g=="jobs").length+pub.length}개`;
+const lg=MI.filter(([d])=>d.ty!="공익활동");
+document.getElementById("longN").textContent=lg.length+"개";
+document.getElementById("longJobs").innerHTML=[["역량활용","경력을 살리는 일 <small class=\"sub\">역량활용</small>"],["공동체사업단","가게·작업장에서 함께하는 일 <small class=\"sub\">공동체사업단</small>"]].map(([t,h])=>`<h3 class="g">${h}</h3><div class="list">${L(lg.filter(([d])=>d.ty==t).sort((x,y)=>x[0].b-y[0].b))}</div>`).join("");
 
 let speaking=null;
 const stop=()=>{try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll(".spk").forEach(x=>x.setAttribute("aria-pressed","false"));speaking=null};
 document.addEventListener("click",e=>{
  const c=e.target.closest(".chips button");if(c){const pe=c.parentElement;F[pe.dataset.for][pe.dataset.k]=c.dataset.f;render();return}
  const s=e.target.closest(".spk");if(s){const i=+s.dataset.i;if(speaking===i){stop();return}stop();const d=D[i],p=P[d.p];
-  const txt=`${d.n}. ${d.what?d.what+". ":""}시간은 ${d.time}. 비용은 ${d.fee}. 장소는 ${p.n}. 좋은 점, ${d.good}. ${d.g=="jobs"?"아쉬운 점":"참고"}, ${d.bad}.`.replace(/\[확인 필요\]/g,"");
+  const txt=`${d.n}. ${d.what?d.what+". ":""}시간은 ${d.time}. 비용은 ${d.fee}. 장소는 ${p.n}. ${d.good?"좋은 점, "+d.good+". ":""}${d.bad?(d.g=="jobs"?"아쉬운 점, ":"참고, ")+d.bad+".":""}`.replace(/\[확인 필요\]/g,"");
   try{const u=new SpeechSynthesisUtterance(txt);u.lang="ko-KR";u.rate=.9;u.onend=stop;speechSynthesis.speak(u);speaking=i;s.setAttribute("aria-pressed","true")}catch(err){}}});
 
 const calls=[["부천시니어클럽","일자리 신청","032-668-4107"],["부천시니어클럽 (다른 번호)","일자리 신청","032-668-6070"],["소사노인복지관","일자리 · 배움교실","032-347-9535"],["대한노인회 소사구지회","경로당 일자리","032-351-1917"],["범박동 주민자치센터","꽃꽂이 · 캘리 · 요가","032-341-7004"],["범안복지관 본관","대표 번호","032-719-8180"],["범안복지관 무료 모임","뜨개질 · 캘리 · 동화구연","070-7575-0135"],["범안복지관 성인 강좌","꽃꽂이교실 · 그림","070-7575-0026"],["범안복지관 옥길분관","디지털 · 체조 · 대화법","070-7575-0137"],["옥길분관 커뮤니티케어센터","노래교실 · 웃음건강","032-713-8181"],["소사노인대학","노래 · 기공체조","032-346-0260"],["부천시 노인지원팀","일자리 문의","032-625-2876"],["노인일자리 상담 대표전화","전국 상담","1544-3388"],["부천시 콜센터","무엇이든","032-320-3000"]];
